@@ -1,0 +1,44 @@
+[workspace]
+members = [
+    "k2-core",
+    "k2-sdk",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["K2 Team"]
+license = "MIT"
+
+[workspace.dependencies]
+# Solana / Anchor
+anchor-lang = { version = "0.32.1", features = ["init-if-needed"] }
+anchor-spl = { version = "0.32.1", features = ["token", "associated_token"] }
+solana-sdk = "2.3"
+solana-client = "2.3"
+solana-program = "2.3"
+spl-token = { version = "8", features = ["no-entrypoint"] }
+spl-associated-token-account = { version = "7", features = ["no-entrypoint"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Math
+rust_decimal = { version = "1", features = ["serde-with-str"] }
+
+[profile.release]
+overflow-checks = true
+lto = "thin"
+opt-level = 3
+
+[profile.release.build-override]
+opt-level = 3
+
+[profile.dev]
+overflow-checks = true
