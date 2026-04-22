@@ -145,20 +145,30 @@ anchor build
 
 ## Program Deployment
 
-The K2 program ID is currently set to a placeholder. After deploying to mainnet:
+✅ **K2 is deployed on Solana Mainnet-Beta**
 
-1. Update the program ID in `k2-core/src/lib.rs`
-2. Update the constant in `k2-sdk/src/lib.rs`
-3. Rebuild both crates
+**Program ID**: `7LuEiMHNiYu6WhDts32rJkYPHycmgLcqFmqjkAn4tAHb`
+
+**Deployment Details**:
+- Network: Solana Mainnet-Beta
+- Type: Upgradeable Program
+- Program Size: 389,472 bytes
+- Deployed Slot: 413,409,568
+- Verify: `solana program show 7LuEiMHNiYu6WhDts32rJkYPHycmgLcqFmqjkAn4tAHb --url mainnet-beta`
+
+The program ID is correctly configured in:
+- `k2-core/src/lib.rs` (line 11)
+- `k2-sdk/src/lib.rs` (lines 14, 18)
 
 ## Jupiter Integration Requirements
 
 **⚠️ IMPORTANT: Before submitting an integration request to Jupiter, the following requirements MUST be met:**
 
-### 1. Mainnet Deployment (Required)
-- The K2 program MUST be deployed to Solana mainnet
-- The real program ID must be updated in both `k2-core/src/lib.rs` and `k2-sdk/src/lib.rs`
-- The placeholder program ID (`7LuEiMHNiYu6WhDts32rJkYPHycmgLcqFmqjkAn4tAHb`) is NOT valid for production
+### 1. Mainnet Deployment ✅ (Completed)
+- ✅ K2 program is deployed to Solana mainnet
+- ✅ Program ID: `7LuEiMHNiYu6WhDts32rJkYPHycmgLcqFmqjkAn4tAHb`
+- ✅ Program ID is correctly configured in source code
+- ✅ Deployed in slot 413,409,568 as an upgradeable program
 
 ### 2. On-Chain Traction (Required)
 - Jupiter requires demonstrated on-chain activity before integration
