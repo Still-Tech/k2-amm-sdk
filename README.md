@@ -151,6 +151,58 @@ The K2 program ID is currently set to a placeholder. After deploying to mainnet:
 2. Update the constant in `k2-sdk/src/lib.rs`
 3. Rebuild both crates
 
+## Jupiter Integration Requirements
+
+**⚠️ IMPORTANT: Before submitting an integration request to Jupiter, the following requirements MUST be met:**
+
+### 1. Mainnet Deployment (Required)
+- The K2 program MUST be deployed to Solana mainnet
+- The real program ID must be updated in both `k2-core/src/lib.rs` and `k2-sdk/src/lib.rs`
+- The placeholder program ID (`7LuEiMHNiYu6WhDts32rJkYPHycmgLcqFmqjkAn4tAHb`) is NOT valid for production
+
+### 2. On-Chain Traction (Required)
+- Jupiter requires demonstrated on-chain activity before integration
+- The pool must have:
+  - Real liquidity provided
+  - Actual trading volume
+  - Multiple successful swap transactions on mainnet
+- Jupiter prioritizes DEXs with proven product-market fit
+
+### 3. Security Audit (Required)
+- A third-party security audit report is REQUIRED for Jupiter integration
+- The audit must cover:
+  - Smart contract security (k2-core program)
+  - Economic model validation (VCWGM³ algorithm)
+  - Integration points and access controls
+- Recommended auditors: OtterSec, Neodyme, Sec3, Halborn
+- **Without an audit report, Jupiter will not proceed with integration**
+
+### 4. Swap Type Confirmation (Required)
+- The current implementation uses `Swap::TokenSwap` as a placeholder
+- This MUST be confirmed with the Jupiter team during integration
+- Jupiter may require:
+  - A dedicated swap type enum variant for K2
+  - Custom CPI handling logic in their routing engine
+  - Specific account ordering or additional metadata
+
+### 5. Technical Documentation (Recommended)
+- Provide clear documentation on:
+  - How quote freshness (`quote_expiry_slot`) works
+  - Dynamic fee mechanism behavior
+  - Pool state update frequency
+  - Any MEV considerations specific to K2
+
+### Integration Process
+
+1. **Complete all requirements above**
+2. **Contact Jupiter team** via:
+   - Discord: https://discord.gg/jup
+   - GitHub: https://github.com/jup-ag/jupiter-amm-implementation
+   - Docs: https://station.jup.ag/docs/apis/adding-your-dex
+3. **Submit integration PR** to `jupiter-amm-implementation` repository
+4. **Coordinate on `Swap` type** and any custom routing logic needed
+5. **Conduct integration testing** on devnet/testnet before mainnet rollout
+
 ## Examples
 
 See `k2-sdk/examples/` for complete examples:
@@ -170,4 +222,29 @@ Contributions are welcome! Please open an issue or submit a pull request.
 
 ## Security
 
-This code is provided as-is. Please conduct thorough audits before using in production.
+**⚠️ CRITICAL SECURITY NOTICE:**
+
+This codebase is provided **AS-IS** without any security guarantees. Before deploying to mainnet or integrating with production systems:
+
+1. **Conduct Professional Security Audits**
+   - Engage reputable third-party auditors (OtterSec, Neodyme, Sec3, Halborn, etc.)
+   - Audit both the on-chain program (k2-core) and off-chain SDK (k2-sdk)
+   - Review the VCWGM³ algorithm for economic exploits
+   - Test all edge cases: overflow/underflow, reentrancy, access control
+
+2. **Penetration Testing**
+   - Test swap logic with extreme values and edge cases
+   - Verify quote freshness mechanism cannot be bypassed
+   - Ensure dynamic fee calculations are manipulation-resistant
+   - Test multi-asset pool configurations
+
+3. **Bug Bounty Program**
+   - Consider launching a bug bounty program on Immunefi or similar platforms
+   - Offer competitive rewards for critical vulnerabilities
+
+4. **Gradual Rollout**
+   - Deploy to devnet/testnet first
+   - Start with limited liquidity caps
+   - Monitor for unexpected behavior before scaling
+
+**DO NOT use this code in production without completing the above steps. The authors accept NO liability for any losses incurred.**

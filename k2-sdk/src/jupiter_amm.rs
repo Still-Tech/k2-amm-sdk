@@ -3,6 +3,18 @@
 //! Loader pattern mirrors Jupiter's `amm_factory` (see
 //! [loader.rs](https://github.com/jup-ag/jupiter-amm-implementation/blob/main/jupiter-core/src/amms/loader.rs)):
 //! map program owner → constructor. Use [`amm_factory`] from a static map in your Metis / jupiter-core fork.
+//!
+//! ## ⚠️ CRITICAL: Jupiter Integration Prerequisites
+//!
+//! Before integrating with Jupiter, the following MUST be completed:
+//!
+//! 1. **Mainnet Deployment**: K2 program must be deployed with a real program ID (not placeholder)
+//! 2. **On-Chain Traction**: Demonstrated liquidity and trading volume on mainnet
+//! 3. **Security Audit**: Third-party audit report required (OtterSec, Neodyme, Sec3, etc.)
+//! 4. **Swap Type Confirmation**: Verify `Swap::TokenSwap` with Jupiter team (see line 244)
+//! 5. **Integration Testing**: Full devnet/testnet validation before mainnet
+//!
+//! See README.md "Jupiter Integration Requirements" section for complete details.
 
 use std::sync::atomic::Ordering;
 
@@ -236,8 +248,11 @@ impl Amm for K2JupiterAmm {
             .get_swap_account_metas(&local)
             .map_err(|e| AmmError::Custom(e.to_string()))?;
         Ok(SwapAndAccountMetas {
-            // K2 uses a custom Anchor swap ix; Jupiter must route this to k2-core CPI.
-            // `TokenSwap` is the closest generic bucket — confirm with Jupiter for production.
+            // ⚠️ IMPORTANT: K2 uses a custom Anchor swap instruction.
+            // `Swap::TokenSwap` is used as the closest generic bucket, but this MUST be
+            // confirmed with the Jupiter team during integration. Jupiter's routing engine
+            // may require a dedicated swap type for K2, or custom CPI handling logic.
+            // DO NOT proceed to production without explicit confirmation from Jupiter.
             swap: Swap::TokenSwap,
             account_metas: sdk_metas_to_jup(metas),
         })
